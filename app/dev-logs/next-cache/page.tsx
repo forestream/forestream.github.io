@@ -1,9 +1,10 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { JsonLd } from "@/app/_components/json-ld";
+import { createPostJsonLd, createPostMetadata } from "@/utils/posts";
 import Content from "./content.mdx";
 
 export const metadata: Metadata = {
-  title: "Next Cache",
-  description: "My study results about Next Cache.",
+  ...createPostMetadata("dev-logs", "next-cache"),
   keywords: [
     "Next",
     "Cache",
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Content />;
+  return (
+    <>
+      <JsonLd data={createPostJsonLd("dev-logs", "next-cache")} />
+      <Content />
+    </>
+  );
 }

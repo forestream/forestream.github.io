@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/app/_components/json-ld";
+import { createPostJsonLd, createPostMetadata, getPost } from "@/utils/posts";
+
+const SECTION = "daily-logs";
+const SLUG = "251012";
+
+export const metadata: Metadata = createPostMetadata(SECTION, SLUG);
+
 export default function Page() {
   return (
     <main>
+      <JsonLd data={createPostJsonLd(SECTION, SLUG)} />
+      <h1 id="title">{getPost(SECTION, SLUG).title}</h1>
       <p>
         webp 컨버터를 안 쓰는 컴퓨터로 만든 서버에 배포했다. Ubuntu CLI, SSH,
         Github Actions 같은 것들을 만지면서 얻은 인사이트들이 있다.
