@@ -1,5 +1,27 @@
 import WideImage from "./_components/wide-image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { createMetadata, SITE_NAME } from "@/utils/metadata";
+
+const HOME_TITLE = "산티아고 순례길 800km, 35일의 기록";
+const HOME_DESCRIPTION =
+  "2023년 9월, 생장피드포르에서 산티아고 데 콤포스텔라까지 프랑스길 800km를 35일간 걸은 순례 기록. 팜플로나, 부르고스, 레온 등 마을별 숙소와 일상, 사진.";
+
+export const metadata: Metadata = {
+  ...createMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+  }),
+  title: { absolute: `${HOME_TITLE} | ${SITE_NAME}` },
+  keywords: [
+    "산티아고 순례길",
+    "까미노",
+    "프랑스길",
+    "순례길 후기",
+    "Camino de Santiago",
+  ],
+};
 
 export default function Home() {
   return (

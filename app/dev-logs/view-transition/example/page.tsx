@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
+import { createMetadata } from "@/utils/metadata";
 import "./_assets/keyframes.css";
 import "./_assets/style.css";
 import fs from "fs/promises";
 import { join } from "path";
 import { Script } from "./_components/script";
+
+export const metadata: Metadata = createMetadata({
+  title: "View Transition 예시",
+  description: "View Transition 학습용 예시 페이지",
+  path: "/dev-logs/view-transition/example",
+  noindex: true,
+});
 
 export default async function ExamplePage() {
   const page = await fs.readFile(

@@ -10,7 +10,7 @@ const rehypeOptions: Options = {
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
   options: {
-    rehypePlugins: [["rehype-pretty-code", rehypeOptions]],
+    rehypePlugins: ["rehype-slug", ["rehype-pretty-code", rehypeOptions]],
   },
 });
 
