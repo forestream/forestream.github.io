@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://forestream.github.io/sitemap.xml
 Sitemap: https://forestream.github.io/wondangjeil/sitemap.xml
+Sitemap: https://forestream.github.io/hmultone/sitemap.xml
