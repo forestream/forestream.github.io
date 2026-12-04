@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { createMetadata } from "@/utils/metadata";
+
+export const metadata: Metadata = createMetadata({
+  title: "View Transition 예시 - Child",
+  description: "View Transition 학습용 예시 페이지",
+  path: "/dev-logs/view-transition/example/child",
+  noindex: true,
+});
+
 export default function ChildPage() {
   return (
     <>

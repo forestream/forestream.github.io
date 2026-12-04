@@ -4,25 +4,32 @@ import { Gowun_Dodum } from "next/font/google";
 import clsx from "clsx";
 import { Header } from "./_components/header";
 import { HeaderDataLayer } from "./_components/header-data-layer";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/utils/metadata";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "forestream",
-    template: "%s | forestream",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "forestream's personal website",
+  description:
+    "산티아고 순례길 기록, 개발 로그, 일상과 이야기를 남기는 forestream의 개인 사이트",
+  applicationName: SITE_NAME,
   authors: [
     { name: "forestream", url: "https://github.com/forestream" },
     { name: "forestream", url: "https://velog.io/@forestream" },
   ],
-  keywords: [
-    "산티아고",
-    "순례길",
-    "기록",
-    "forestream",
-    "santiago",
-    "pilgrimage",
-  ],
+  creator: "forestream",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "ko_KR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 const gowunBatang = Gowun_Dodum({

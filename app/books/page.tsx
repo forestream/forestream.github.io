@@ -1,6 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getChildDirectories } from "@/utils/get-child-directories";
+import { createMetadata } from "@/utils/metadata";
 import { join } from "path";
+
+export const metadata: Metadata = createMetadata({
+  title: "Books",
+  description: "forestream이 읽은 책과 독서 기록",
+  path: "/books",
+});
 
 export default async function Page() {
   const directories = await getChildDirectories(
@@ -8,15 +16,17 @@ export default async function Page() {
   );
 
   return (
-    <ul>
+    <main>
       <h1>Books</h1>
-      {directories.map((dir) => (
-        <li key={dir}>
-          <Link href={`/books/${dir}`} className="hover:underline">
-            {dir}
-          </Link>
-        </li>
-      ))}
-    </ul>
+      <ul>
+        {directories.map((dir) => (
+          <li key={dir}>
+            <Link href={`/books/${dir}`} className="hover:underline">
+              {dir}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }
