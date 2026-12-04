@@ -15,7 +15,7 @@ export const metadata: Metadata = createMetadata({
 export default function Page() {
   return (
     <main>
-      <h1>{TITLE}</h1>
+      <h1 id="title">{TITLE}</h1>
       <Story />
     </main>
   );

@@ -1,7 +1,7 @@
 import WideImage from "./_components/wide-image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { createMetadata } from "@/utils/metadata";
+import { createMetadata, SITE_NAME } from "@/utils/metadata";
 
 const HOME_TITLE = "산티아고 순례길 800km, 35일의 기록";
 const HOME_DESCRIPTION =
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     path: "/",
   }),
-  title: { absolute: `${HOME_TITLE} | forestream` },
+  title: { absolute: `${HOME_TITLE} | ${SITE_NAME}` },
   keywords: [
     "산티아고 순례길",
     "까미노",

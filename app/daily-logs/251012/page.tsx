@@ -14,7 +14,7 @@ export const metadata: Metadata = createMetadata({
 export default function Page() {
   return (
     <main>
-      <h1>{TITLE}</h1>
+      <h1 id="title">{TITLE}</h1>
       <p>
         webp 컨버터를 안 쓰는 컴퓨터로 만든 서버에 배포했다. Ubuntu CLI, SSH,
         Github Actions 같은 것들을 만지면서 얻은 인사이트들이 있다.
