@@ -16,9 +16,8 @@ export async function HeaderDataLayer({
   const stories = await getChildDirectories(
     join(process.cwd(), "app", "stories"),
   );
-  const books = await getChildDirectories(join(process.cwd(), "app", "books"));
   return (
-    <LogsProvider logs={{ dailyLogs, devLogs, stories, books }}>
+    <LogsProvider logs={{ dailyLogs, devLogs, stories }}>
       {children}
     </LogsProvider>
   );

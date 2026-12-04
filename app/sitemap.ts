@@ -5,7 +5,7 @@ import { NOINDEX_PATHS, SITE_URL } from "@/utils/metadata";
 
 export const dynamic = "force-static";
 
-const SECTIONS = ["dev-logs", "daily-logs", "stories", "books"];
+const SECTIONS = ["dev-logs", "daily-logs", "stories"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = ["/"];

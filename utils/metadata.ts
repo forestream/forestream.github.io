@@ -7,7 +7,6 @@ export const DEFAULT_OG_IMAGE = "/images/viloria-rainbow.jpg";
 /** 사이트맵에서 제외하고 noindex 처리하는 경로 */
 export const NOINDEX_PATHS = [
   "/lab",
-  "/books/miracle",
   "/dev-logs/view-transition/example",
   "/dev-logs/view-transition/example/child",
 ];
