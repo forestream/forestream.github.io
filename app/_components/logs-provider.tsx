@@ -3,21 +3,21 @@
 import { createContext } from "react";
 import { useContext } from "react";
 
-const LogsContext = createContext<{
-  dailyLogs: string[];
-  devLogs: string[];
-  stories: string[];
-} | null>(null);
+export type LogItem = { path: string; title: string };
+
+type Logs = {
+  dailyLogs: LogItem[];
+  devLogs: LogItem[];
+  stories: LogItem[];
+};
+
+const LogsContext = createContext<Logs | null>(null);
 
 export function LogsProvider({
   logs,
   children,
 }: {
-  logs: {
-    dailyLogs: string[];
-    devLogs: string[];
-    stories: string[];
-  };
+  logs: Logs;
   children: React.ReactNode;
 }) {
   return <LogsContext.Provider value={logs}>{children}</LogsContext.Provider>;

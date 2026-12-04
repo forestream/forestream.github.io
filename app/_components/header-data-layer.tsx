@@ -1,23 +1,26 @@
 import { LogsProvider } from "./logs-provider";
-import { getChildDirectories } from "@/utils/get-child-directories";
-import { join } from "path";
+import { getPosts, type Post } from "@/utils/posts";
+
+const toItem = ({ path, title }: Post) => ({ path, title });
 
 export async function HeaderDataLayer({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const dailyLogs = await getChildDirectories(
-    join(process.cwd(), "app", "daily-logs"),
-  );
-  const devLogs = await getChildDirectories(
-    join(process.cwd(), "app", "dev-logs"),
-  );
-  const stories = await getChildDirectories(
-    join(process.cwd(), "app", "stories"),
-  );
+  const [dailyLogs, devLogs, stories] = await Promise.all([
+    getPosts("daily-logs"),
+    getPosts("dev-logs"),
+    getPosts("stories"),
+  ]);
   return (
-    <LogsProvider logs={{ dailyLogs, devLogs, stories }}>
+    <LogsProvider
+      logs={{
+        dailyLogs: dailyLogs.map(toItem),
+        devLogs: devLogs.map(toItem),
+        stories: stories.map(toItem),
+      }}
+    >
       {children}
     </LogsProvider>
   );
