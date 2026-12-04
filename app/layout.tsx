@@ -4,6 +4,7 @@ import { Gowun_Dodum } from "next/font/google";
 import clsx from "clsx";
 import { Header } from "./_components/header";
 import { HeaderDataLayer } from "./_components/header-data-layer";
+import { TableOfContentsAside } from "./_components/table-of-contents-aside";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/utils/metadata";
 
 export const metadata: Metadata = {
@@ -54,6 +55,7 @@ export default function RootLayout({
           <Header />
         </HeaderDataLayer>
         {children}
+        <TableOfContentsAside />
       </body>
     </html>
   );
