@@ -20,7 +20,7 @@ export function Sections({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setHeadings(nextHeadings as HTMLElement[]);
   }, [pathname]);
-  return headings.map((heading: HTMLElement) =>
-    render({ heading, key: heading.id + heading.innerText }),
+  return headings.map((heading: HTMLElement, index) =>
+    render({ heading, key: `${index}-${heading.innerText}` }),
   );
 }
