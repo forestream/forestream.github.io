@@ -35,10 +35,7 @@ export function Header() {
         className="position-anchor-[--daily-logs] top-[calc(anchor(bottom)+8px)] left-[anchor(left)] overflow-visible"
       >
         <ul className="p-2 shadow-md shadow-slate-800">
-          <LogContextReaderRenderer
-            pathnamePrefix="/daily-logs"
-            logKey="dailyLogs"
-          />
+          <LogContextReaderRenderer logKey="dailyLogs" />
         </ul>
       </div>
       <button
@@ -53,10 +50,7 @@ export function Header() {
         className="position-anchor-[--dev-logs] top-[calc(anchor(bottom)+8px)] left-[anchor(left)] overflow-visible"
       >
         <ul className="p-2 shadow-md shadow-slate-800">
-          <LogContextReaderRenderer
-            pathnamePrefix="/dev-logs"
-            logKey="devLogs"
-          />
+          <LogContextReaderRenderer logKey="devLogs" />
         </ul>
       </div>
       <button
@@ -71,10 +65,7 @@ export function Header() {
         className="position-anchor-[--stories] top-[calc(anchor(bottom)+8px)] left-[anchor(left)] overflow-visible"
       >
         <ul className="p-2 shadow-md shadow-slate-800">
-          <LogContextReaderRenderer
-            pathnamePrefix="/stories"
-            logKey="stories"
-          />
+          <LogContextReaderRenderer logKey="stories" />
         </ul>
       </div>
     </header>

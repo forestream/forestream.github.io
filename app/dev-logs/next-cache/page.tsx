@@ -1,15 +1,10 @@
-import { Metadata } from "next";
-import { createMetadata } from "@/utils/metadata";
+import type { Metadata } from "next";
+import { JsonLd } from "@/app/_components/json-ld";
+import { createPostJsonLd, createPostMetadata } from "@/utils/posts";
 import Content from "./content.mdx";
 
 export const metadata: Metadata = {
-  ...createMetadata({
-    title: "Next Cache",
-    description:
-      "Next.js가 관리하는 4가지 캐시(Request Memoization, Data Cache, Full Route Cache, Router Cache)의 동작을 빌드 결과로 확인하며 정리한 글",
-    path: "/dev-logs/next-cache",
-    type: "article",
-  }),
+  ...createPostMetadata("dev-logs", "next-cache"),
   keywords: [
     "Next",
     "Cache",
@@ -24,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Content />;
+  return (
+    <>
+      <JsonLd data={createPostJsonLd("dev-logs", "next-cache")} />
+      <Content />
+    </>
+  );
 }
