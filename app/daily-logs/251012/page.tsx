@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { createMetadata } from "@/utils/metadata";
+import { JsonLd } from "@/app/_components/json-ld";
+import { createPostJsonLd, createPostMetadata, getPost } from "@/utils/posts";
 
-const TITLE = "GitHub Actions 배포 시 PATH 문제";
+const SECTION = "daily-logs";
+const SLUG = "251012";
 
-export const metadata: Metadata = createMetadata({
-  title: TITLE,
-  description:
-    "GitHub Actions로 Ubuntu 서버에 SSH 배포할 때 pm2: command not found가 나는 이유. Actions가 실행하는 터미널에는 서버의 PATH가 없어 yml에서 직접 추가해야 한다.",
-  path: "/daily-logs/251012",
-  type: "article",
-});
+export const metadata: Metadata = createPostMetadata(SECTION, SLUG);
 
 export default function Page() {
   return (
     <main>
-      <h1 id="title">{TITLE}</h1>
+      <JsonLd data={createPostJsonLd(SECTION, SLUG)} />
+      <h1 id="title">{getPost(SECTION, SLUG).title}</h1>
       <p>
         webp 컨버터를 안 쓰는 컴퓨터로 만든 서버에 배포했다. Ubuntu CLI, SSH,
         Github Actions 같은 것들을 만지면서 얻은 인사이트들이 있다.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://forestream.github.io";
 export const SITE_NAME = "forestream";
-export const DEFAULT_OG_IMAGE = "/images/viloria-rainbow.jpg";
+export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
 
 /** 사이트맵에서 제외하고 noindex 처리하는 경로 */
 export const NOINDEX_PATHS = [
@@ -23,6 +23,8 @@ export function createMetadata({
   type = "website",
   images,
   noindex = false,
+  publishedTime,
+  modifiedTime,
 }: {
   title?: string;
   description: string;
@@ -30,15 +32,28 @@ export function createMetadata({
   type?: "website" | "article";
   images?: string[];
   noindex?: boolean;
+  /** type이 article일 때 og:article:published_time */
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const ogTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const ogImages = images ?? [DEFAULT_OG_IMAGE];
   return {
     ...(title !== undefined && { title }),
     description,
-    alternates: { canonical: path },
+    // alternates도 세그먼트 간 덮어쓰기되므로 RSS 링크를 함께 넣는다
+    alternates: {
+      canonical: path,
+      types: {
+        "application/rss+xml": [{ url: "/feed.xml", title: SITE_NAME }],
+      },
+    },
     openGraph: {
       type,
+      ...(type === "article" && {
+        publishedTime,
+        modifiedTime: modifiedTime ?? publishedTime,
+      }),
       siteName: SITE_NAME,
       locale: "ko_KR",
       url: path,

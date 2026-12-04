@@ -1,7 +1,8 @@
 import WideImage from "./_components/wide-image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { createMetadata, SITE_NAME } from "@/utils/metadata";
+import { createMetadata, SITE_NAME, SITE_URL } from "@/utils/metadata";
+import { JsonLd } from "./_components/json-ld";
 
 const HOME_TITLE = "산티아고 순례길 800km, 35일의 기록";
 const HOME_DESCRIPTION =
@@ -23,9 +24,34 @@ export const metadata: Metadata = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  inLanguage: "ko",
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  url: SITE_URL,
+  inLanguage: "ko",
+  image: `${SITE_URL}/images/og-default.jpg`,
+  author: {
+    "@type": "Person",
+    name: SITE_NAME,
+    url: "https://github.com/forestream",
+  },
+};
+
 export default function Home() {
   return (
     <main className="p-2">
+      <JsonLd data={websiteJsonLd} />
+      <JsonLd data={homeJsonLd} />
       <section>
         <h1>산티아고의 기록</h1>
         <p>산티아고 순례길을 걸은 기록</p>
@@ -476,7 +502,10 @@ export default function Home() {
           한국분이 지나가고, 큰 개 한마리도 나한테 호기심을 보이다 떠나갔다.
           샌드위치 속 하몽에 관심이 있던 게 맞았을 것이다.
         </p>
-        <WideImage src="/images/zubiri-dog.jpg" alt="Zubiri dog" />
+        <WideImage
+          src="/images/zubiri-dog.webp"
+          alt="수비리 가는 숲길에서 샌드위치에 관심을 보이던 큰 개"
+        />
         <p>
           어깨가 아픈 것은 첫날부터 마지막까지 계속 그랬다. 이날도 숲길을 걷다가
           배낭끈이 하도 어깨를 파고드는 것 같이 아파서 &apos;이걸 끝낼 수
@@ -704,7 +733,10 @@ export default function Home() {
           가다보니 그 형은 크록스를 신고 걷고 있단 걸 알게 됐고, 나는 꼭 제대로
           된 신발을 사라고 말했다.
         </p>
-        <WideImage src="/images/puente-perdon.jpg" alt="용서의 언덕" />
+        <WideImage
+          src="/images/puente-perdon.webp"
+          alt="푸엔테 라 레이나로 가는 길의 용서의 언덕(Alto del Perdón)"
+        />
       </section>
       <section>
         <h2 id="estella">Estella</h2>
@@ -1173,8 +1205,14 @@ export default function Home() {
           구름도 멋들어지게 깔렸고, 하늘은 투명했다. 햇빛은 황금빛. 옆으로는
           쌍무지개가 뜨기까지 했다.
         </p>
-        <WideImage src="/images/viloria-rainbow.jpg" alt="그날 떴던 무지개" />
-        <WideImage src="/images/viloria-sunrise.jpg" alt="그날 떴던 무지개" />
+        <WideImage
+          src="/images/viloria-rainbow.webp"
+          alt="시루에냐를 떠나 비요리아 데 리오하로 가는 길에 뜬 쌍무지개"
+        />
+        <WideImage
+          src="/images/viloria-sunrise.webp"
+          alt="비요리아 데 리오하로 가는 길, 비 갠 뒤 황금빛 여명과 구름"
+        />
         <p>
           그 다음부터는 숙소를 처음처럼 빠짐없이 예약을 했다. 다시는 낭패를 보지
           않도록. 해바라기 농장을 지나쳤는데, 그날부터 한동안은 수많은
@@ -1347,7 +1385,10 @@ export default function Home() {
           노란 해바라기들이 더 많았다. 그런 농장이 땅 끝까지 이어진 곳도 있어서
           어느 지점에서는 지천에 깔린 노란빛깔을 넋놓고 바라보기만 하기도 했다.
         </p>
-        <WideImage src="/images/ages-sunflowers.jpg" alt="지천에 해바라기" />
+        <WideImage
+          src="/images/ages-sunflowers.webp"
+          alt="아헤스로 가는 길, 땅 끝까지 이어진 해바라기 밭"
+        />
         <p>
           해바라기 밭을 지나서 얼마 지나지 않아 아헤스에 도착했다. 알베르게는
           아직 체크인 시간이 아니었고 문도 잠겨 있었다. 그 앞에 가방을 두고,
@@ -1539,7 +1580,10 @@ export default function Home() {
           한 번 지나쳤는데, 이전의 해바라기들보다도 노랬고, 사실 노랗다기보다
           초록빛이 많이 보일 정도로 아직 자라고 있는 해바라기들이었다.
         </p>
-        <WideImage src="/images/hornillos-highland.jpg" alt="고지대" />
+        <WideImage
+          src="/images/hornillos-highland.webp"
+          alt="오르니요스 델 카미노 부근, 지평선까지 펼쳐진 메세타 고원"
+        />
         <p>
           일기를 보니 그때부터 향수병이 도졌던 것 같다. 맞다. 그 즈음부터 집에
           가고 싶은 생각이 계속 들었었다. 글을 써내리면서 날짜를 제대로
@@ -1770,7 +1814,10 @@ export default function Home() {
           출발하고서 얼마간은 생각보다 길이 너무 어두워서 앞을 잘 분간하지 못할
           정도였다. 차들이 지나갈 때마다 전조등 불빛이 번쩍였다.
         </p>
-        <WideImage src="/images/calzadilla-sunrise.jpg" alt="sunrise" />
+        <WideImage
+          src="/images/calzadilla-sunrise.webp"
+          alt="칼사디야 데 라 쿠에사로 가는 새벽, 지평선 위로 올라오는 검붉은 여명"
+        />
         <p>
           어느정도 걸어가다 보니 뒤쪽으로 검붉은 여명이 조용히 올라오는 모습이
           보였다. 왼쪽으로 나이가 좀 있는 서양 여성이 빠른 걸음으로 지나갔다.
@@ -1883,7 +1930,10 @@ export default function Home() {
           있었다. 그렇게 뜨겁기만 하던 순례길에서 예기치 않게 가을의 모습을
           보기도 했다.
         </p>
-        <WideImage src="/images/bercianos-tree.jpg" alt="a yellow tree" />
+        <WideImage
+          src="/images/bercianos-tree.webp"
+          alt="베르시아노스 델 레알 카미노 가는 길, 잎이 노랗게 물든 나무"
+        />
         <p>
           오른쪽으로는 옥수수밭이 한동안 이어졌다. 그 너머로는 기찻길이 있었다.
           확실하지는 않지만 기찻길에 세우는 그 전신주 같은 구조물이 보였었다.

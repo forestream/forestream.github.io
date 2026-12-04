@@ -16,7 +16,6 @@ export default function WideImage({
       )}
       width={600}
       height={400}
-      objectFit="contain"
       {...props}
     />
   );

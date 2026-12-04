@@ -1,18 +1,18 @@
-import { Metadata } from "next";
-import { createMetadata } from "@/utils/metadata";
+import type { Metadata } from "next";
+import { JsonLd } from "@/app/_components/json-ld";
+import { createPostJsonLd, createPostMetadata } from "@/utils/posts";
 import Content from "./content.mdx";
 
 export const metadata: Metadata = {
-  ...createMetadata({
-    title: "Forestream Convention",
-    description:
-      "1년간 프론트엔드 실무를 하며 정립한 개인 컨벤션. UI 컴포넌트 세분화, 컴포넌트 뎁스 최소화, React Context 활용, kebab-case 파일명",
-    path: "/dev-logs/forestream-convention",
-    type: "article",
-  }),
+  ...createPostMetadata("dev-logs", "forestream-convention"),
   keywords: ["Forestream", "Convention", "Study", "forestream", "convention"],
 };
 
 export default function Page() {
-  return <Content />;
+  return (
+    <>
+      <JsonLd data={createPostJsonLd("dev-logs", "forestream-convention")} />
+      <Content />
+    </>
+  );
 }
