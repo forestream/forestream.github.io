@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     { name: "forestream", url: "https://velog.io/@forestream" },
   ],
   creator: "forestream",
+  verification: {
+    google: "XsiJ2FeRFrJ6pyyR60lDQcbR8VTdh0HRizf-o78-fFo",
+  },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
