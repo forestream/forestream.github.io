@@ -4,7 +4,7 @@ import { createPostJsonLd, createPostMetadata } from "@/utils/posts";
 import Content from "./Content.mdx";
 
 export const metadata: Metadata = {
-  ...createPostMetadata("dev-logs", "view-transition"),
+  ...createPostMetadata("view-transition"),
   keywords: [
     "View Transition",
     "CSS",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function ViewTransitionPage() {
   return (
     <>
-      <JsonLd data={createPostJsonLd("dev-logs", "view-transition")} />
+      <JsonLd data={createPostJsonLd("view-transition")} />
       <Content />
     </>
   );

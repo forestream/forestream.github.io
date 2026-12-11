@@ -4,7 +4,7 @@ import { createMetadata } from "@/utils/metadata";
 export const metadata: Metadata = createMetadata({
   title: "View Transition 예시 - Child",
   description: "View Transition 학습용 예시 페이지",
-  path: "/dev-logs/view-transition/example/child",
+  path: "/posts/view-transition/example/child",
   noindex: true,
 });
 
@@ -51,7 +51,7 @@ animation: 0.4s ease-in both move-in;
       <div>Child Page</div>
       <div className="mt-4">
         <a
-          href="/dev-logs/view-transition/example"
+          href="/posts/view-transition/example"
           className="underline duration-100 hover:text-slate-400"
         >
           MPA View Transition - Go to Parent Page
