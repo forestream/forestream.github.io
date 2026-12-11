@@ -56,9 +56,9 @@ export default function RootLayout({
       >
         <HeaderDataLayer>
           <Header />
+          {children}
+          <TableOfContentsAside />
         </HeaderDataLayer>
-        {children}
-        <TableOfContentsAside />
       </body>
     </html>
   );

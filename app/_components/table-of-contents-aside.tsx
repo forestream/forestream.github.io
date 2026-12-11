@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
+import { useIsPostPage } from "./logs-provider";
 
 /** 넓은 화면(xl 이상)에서 본문 오른쪽에 펼쳐 두는 목차 */
 export function TableOfContentsAside() {
   const pathname = usePathname();
+  const isPostPage = useIsPostPage();
   const [headings, setHeadings] = useState<HTMLElement[]>([]);
   const [active, setActive] = useState<HTMLElement | null>(null);
 
@@ -38,7 +40,7 @@ export function TableOfContentsAside() {
     return () => window.removeEventListener("scroll", updateActive);
   }, [pathname]);
 
-  if (headings.length === 0) return null;
+  if (!isPostPage || headings.length === 0) return null;
 
   return (
     <aside className="fixed top-16 left-[calc(50%+416px)] hidden max-h-[calc(100vh-5rem)] w-52 overflow-y-auto border-l border-slate-300 py-1 pl-3 text-sm xl:block">

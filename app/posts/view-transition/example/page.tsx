@@ -9,7 +9,7 @@ import { Script } from "./_components/script";
 export const metadata: Metadata = createMetadata({
   title: "View Transition 예시",
   description: "View Transition 학습용 예시 페이지",
-  path: "/dev-logs/view-transition/example",
+  path: "/posts/view-transition/example",
   noindex: true,
 });
 
@@ -18,7 +18,7 @@ export default async function ExamplePage() {
     join(
       process.cwd(),
       "app",
-      "dev-logs",
+      "posts",
       "view-transition",
       "example",
       "_assets",
@@ -30,7 +30,7 @@ export default async function ExamplePage() {
     join(
       process.cwd(),
       "app",
-      "dev-logs",
+      "posts",
       "view-transition",
       "example",
       "_assets",
@@ -82,7 +82,7 @@ animation: 0.4s ease-in both move-in;
       />
       <div className="mt-4">
         <a
-          href="/dev-logs/view-transition/example/child"
+          href="/posts/view-transition/example/child"
           className="underline duration-100 hover:text-slate-400"
         >
           MPA View Transition - Go to Child Page

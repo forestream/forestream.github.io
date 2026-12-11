@@ -2,13 +2,11 @@
 
 import { createContext } from "react";
 import { useContext } from "react";
-
-export type LogItem = { path: string; title: string };
+import { usePathname } from "next/navigation";
 
 type Logs = {
-  dailyLogs: LogItem[];
-  devLogs: LogItem[];
-  stories: LogItem[];
+  /** 모든 글 상세 페이지 경로 */
+  postPaths: string[];
 };
 
 const LogsContext = createContext<Logs | null>(null);
@@ -28,4 +26,11 @@ export function useLogs() {
     throw new Error("useLogs must be used within a LogsProvider");
   }
   return logs;
+}
+
+/** 현재 페이지가 글 상세 페이지인지 */
+export function useIsPostPage() {
+  const pathname = usePathname();
+  const { postPaths } = useLogs();
+  return postPaths.includes(pathname);
 }
