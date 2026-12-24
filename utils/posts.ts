@@ -48,6 +48,13 @@ const POSTS: Record<string, PostInfo> = {
       "1년간 프론트엔드 실무를 하며 정립한 개인 컨벤션. UI 컴포넌트 세분화, 컴포넌트 뎁스 최소화, React Context 활용, kebab-case 파일명",
     datePublished: "2026-04-25",
   },
+  "allowed-ip-infra": {
+    section: "dev-logs",
+    title: "허용 IP 기능의 인프라 구조",
+    description:
+      "승인된 IP에서만 로그인되는 기능을 만들며, CloudFront·ALB·nginx·API를 거치는 동안 진짜 접속 IP를 믿을 수 있게 만든 구조를 정리한 글",
+    datePublished: "2026-12-25",
+  },
   santiago: {
     section: "travel",
     title: "산티아고 순례길 800km, 35일의 기록",
