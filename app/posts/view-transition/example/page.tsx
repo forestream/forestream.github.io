@@ -81,6 +81,8 @@ animation: 0.4s ease-in both move-in;
         dangerouslySetInnerHTML={{ __html: page.toString() }}
       />
       <div className="mt-4">
+        {/* MPA View Transition은 전체 문서 이동이 필요해 <Link> 대신 <a>를 쓴다 */}
+        {/* oxlint-disable-next-line nextjs/no-html-link-for-pages */}
         <a
           href="/posts/view-transition/example/child"
           className="underline duration-100 hover:text-slate-400"
